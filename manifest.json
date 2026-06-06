@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "MapScrape Pro",
+  "version": "1.0.0",
+  "description": "Extract leads from Google Maps to CSV effortlessly.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://*.google.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Open MapScrape Pro"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.google.com/maps/*", "https://www.google.com/maps/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
